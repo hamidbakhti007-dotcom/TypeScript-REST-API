@@ -1,11 +1,20 @@
-import contactService from "./contact.service";
+import contactService from "./contact.service.js";
+import type { Request, Response } from "express";
 
 type  ContactServiceType = typeof contactService;
 
-class ContactController{
-  constructor(private contacService: ContactServiceType){
+// until auth is implemented
+const TEMP_USER_ID = 1;
 
-  }
+class ContactController{
+constructor(private contacService: ContactServiceType){}
+
+ async list(req:Request, res:Response){
+
+  const contact = await this.contacService.list(TEMP_USER_ID);
+  
+  return res.status(200).json({success:true, data:contact});
+ }
 }
 
 export default new ContactController(contactService);
