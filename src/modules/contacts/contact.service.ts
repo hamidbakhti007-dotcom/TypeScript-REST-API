@@ -6,7 +6,7 @@ class ContactService {
   }
    
   async  get(id:number, userId:number){
-   return db.orm.public.Contact.where({id , userId}).first;
+   return db.orm.public.Contact.where({id , userId}).first();
   }
   
 }

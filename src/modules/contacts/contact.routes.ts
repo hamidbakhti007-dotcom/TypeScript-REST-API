@@ -8,5 +8,9 @@ router.get('/',(req:Request,res:Response)=>{
   return contactController.list(req,res);
 });
 
+router.get('/:id',(req:Request,res:Response)=>{
+  return contactController.get(req,res);
+});
+
 
 export default router;
