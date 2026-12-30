@@ -4,7 +4,7 @@ import type { Request, Response } from "express";
 type  ContactServiceType = typeof contactService;
 
 // until auth is implemented
-const TEMP_USER_ID = 1;
+const TEMP_USER_ID = 2;
 
 class ContactController{
 constructor(private contacService: ContactServiceType){}
