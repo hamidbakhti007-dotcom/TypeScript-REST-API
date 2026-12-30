@@ -1,7 +1,10 @@
 import express from 'express';
 import type { Request , Response } from 'express';
+import contactRoutes from './modules/contacts/contact.routes.js';
 
 const app = express();
+
+app.use('/api/contact',contactRoutes);
 
 app.get('/',(req: Request, res:Response)=>{
  return res.send('Hello form express')
