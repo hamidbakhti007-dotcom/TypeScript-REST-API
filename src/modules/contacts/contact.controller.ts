@@ -1,5 +1,8 @@
+import { success } from "zod";
+import { createContactSchema } from "./contact.schema.js";
 import contactService from "./contact.service.js";
 import type { Request, Response } from "express";
+import { error } from "node:console";
 
 type  ContactServiceType = typeof contactService;
 
@@ -16,6 +19,8 @@ constructor(private contacService: ContactServiceType){}
   return res.status(200).json({success:true, data:contact});
  }
  
+ // ge by ID//
+
  async get(req:Request , res:Response){
    // api/contact/id 
      const {id} = req.params;
@@ -35,6 +40,23 @@ constructor(private contacService: ContactServiceType){}
      return res.status(200).json({success:true, data: contact});
   }
 
+  // create method //
+
+   async create(req: Request, res: Response) {
+  const validation = createContactSchema.safeParse(req.body);
+
+  if (!validation.success) {
+    return res.status(400).json({
+      success: false,
+      message: 'validation fails',
+      error: validation.error.issues,
+    });
+  }
+
+  const contact = await this.contacService.create(validation.data, TEMP_USER_ID);
+
+  return res.status(201).json({ success: true, data: contact });
+}
 }
 
 export default new ContactController(contactService);
