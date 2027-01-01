@@ -4,6 +4,8 @@ import contactRoutes from './modules/contacts/contact.routes.js';
 
 const app = express();
 
+app.use(express.json());
+
 app.use('/api/contact',contactRoutes);
 
 app.get('/',(req: Request, res:Response)=>{
