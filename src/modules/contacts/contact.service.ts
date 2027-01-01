@@ -1,5 +1,5 @@
 import { db } from "../../prisma/db.js";
-import type { createContactIput } from "./contact.schema.js";
+import type { CreateContactInput } from "./contact.schema.js";
 
 class ContactService {
   async list(userId: number) {
@@ -10,9 +10,11 @@ class ContactService {
    return db.orm.public.Contact.where({id , userId}).first();
   }
 
- async create(data: createContactIput, userId: number) {
+ async create(data: CreateContactInput, userId: number) {
   return db.orm.public.Contact.create({
-    ...data,
+    FirstName: data.firstName,
+    LastName: data.lastName,
+    Email: data.email,
     phone: data.phone ?? null,
     adrees: data.adrees ?? null,
     userId,

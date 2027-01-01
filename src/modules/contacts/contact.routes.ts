@@ -13,7 +13,7 @@ router.get('/:id',(req:Request,res:Response)=>{
 });
 //post route//
 router.post('/',(req:Request,res:Response)=>{
-  return contactController.get(req,res);
+  return contactController.create(req,res);
 });
 
  
