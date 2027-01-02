@@ -1,20 +1,20 @@
 import { success } from "zod";
-import { createContactSchema, updateContactSchema } from "./contact.schema.js";
-import contactService from "./contact.service.js";
+import { createContactSchema, updateContactSchema } from "./contacts.schema.js";
+import contactsService from "./contacts.service.js";
 import type { Request, Response } from "express";
 import { error } from "node:console";
 
-type  ContactServiceType = typeof contactService;
+type  ContactsServiceType = typeof contactsService;
 
 // until auth is implemented
 const TEMP_USER_ID = 1;
 
-class ContactController{
-constructor(private contacService: ContactServiceType){}
+class ContactsController{
+constructor(private contactsService: ContactsServiceType){}
 
  async list(req:Request, res:Response){
 
-  const contact = await this.contacService.list(TEMP_USER_ID);
+  const contact = await this.contactsService.list(TEMP_USER_ID);
   
   return res.status(200).json({success:true, data:contact});
  }
@@ -22,7 +22,7 @@ constructor(private contacService: ContactServiceType){}
  // ge by ID//
 
  async get(req:Request , res:Response){
-   // api/contact/id 
+   // api/contacts/:id
      const {id} = req.params;
      const contactId = Number(id);
 
@@ -31,7 +31,7 @@ constructor(private contacService: ContactServiceType){}
       .status(400)
       .json({succus:false, message:'invalid contact id '});
      }
-     const contact = await this.contacService.get(contactId, TEMP_USER_ID);
+     const contact = await this.contactsService.get(contactId, TEMP_USER_ID);
 
      if(!contact){
       return res.status(400).json({success:false,massage:'contact not found'})
@@ -53,13 +53,13 @@ constructor(private contacService: ContactServiceType){}
     });
   }
 
-  const contact = await this.contacService.create(validation.data, TEMP_USER_ID);
+  const contact = await this.contactsService.create(validation.data, TEMP_USER_ID);
 
   return res.status(201).json({ success: true, data: contact });
 }
  // udate method //
    async update(req:Request , res:Response){
-   // api/contact/id 
+   // api/contacts/:id
      const {id} = req.params;
      const contactId = Number(id);
 
@@ -78,7 +78,7 @@ constructor(private contacService: ContactServiceType){}
     });
   }
 
-  const contact = await this.contacService.update(contactId, validation.data, TEMP_USER_ID);
+  const contact = await this.contactsService.update(contactId, validation.data, TEMP_USER_ID);
      if(!contact){
       return res.status(400).json({success:false,massage:'contact not found'})
      }
@@ -88,7 +88,7 @@ constructor(private contacService: ContactServiceType){}
 
   // delete method //
    async delete(req:Request , res:Response){
-   // api/contact/id 
+   // api/contacts/:id
      const {id} = req.params;
      const contactId = Number(id);
 
@@ -97,7 +97,7 @@ constructor(private contacService: ContactServiceType){}
       .status(400)
       .json({succus:false, message:'invalid contact id '});
      }
-     const result = await this.contacService.delete(contactId, TEMP_USER_ID);
+     const result = await this.contactsService.delete(contactId, TEMP_USER_ID);
 
      if(!result){
       return res.status(400).json({success:false,massage:'contact not found'})
@@ -107,4 +107,4 @@ constructor(private contacService: ContactServiceType){}
   }
 }
 
-export default new ContactController(contactService);
+export default new ContactsController(contactsService);

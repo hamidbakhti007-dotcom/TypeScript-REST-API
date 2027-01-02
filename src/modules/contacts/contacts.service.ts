@@ -1,7 +1,7 @@
 import { db } from "../../prisma/db.js";
-import type { CreateContactInput, UpdateContactInput } from "./contact.schema.js";
+import type { CreateContactInput, UpdateContactInput } from "./contacts.schema.js";
 
-class ContactService {
+class ContactsService {
   async list(userId: number) {
     return db.orm.public.Contact.where({ userId }).all();
   }
@@ -60,4 +60,4 @@ class ContactService {
 
 
 
-export default new ContactService();
+export default new ContactsService();
