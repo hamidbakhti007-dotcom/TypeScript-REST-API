@@ -85,6 +85,26 @@ constructor(private contacService: ContactServiceType){}
 
      return res.status(200).json({success:true, data: contact});
   }
+
+  // delete method //
+   async delete(req:Request , res:Response){
+   // api/contact/id 
+     const {id} = req.params;
+     const contactId = Number(id);
+
+     if(isNaN(contactId)){
+      return res
+      .status(400)
+      .json({succus:false, message:'invalid contact id '});
+     }
+     const result = await this.contacService.delete(contactId, TEMP_USER_ID);
+
+     if(!result){
+      return res.status(400).json({success:false,massage:'contact not found'})
+     }
+
+     return res.status(204).json({success:true, });
+  }
 }
 
 export default new ContactController(contactService);
