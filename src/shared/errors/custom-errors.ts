@@ -5,3 +5,9 @@
     Error.captureStackTrace(this, this.constructor);
   }
  }
+
+ export class NoteFoundError extends AppError{
+  constructor(message:string = 'Resource not found'){
+    super(message, 404) ;
+  }  
+ }
