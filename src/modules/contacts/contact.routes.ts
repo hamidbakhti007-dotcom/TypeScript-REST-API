@@ -15,9 +15,15 @@ router.get('/:id',(req:Request,res:Response)=>{
 router.post('/',(req:Request,res:Response)=>{
   return contactController.create(req,res);
 });
+ // update route //
 router.patch('/:id',(req:Request,res:Response)=>{
   return contactController.update(req,res);
 });
+// delete route //
+router.delete('/:id',(req:Request,res:Response)=>{
+  return contactController.delete(req,res);
+});
+
 
  
 
