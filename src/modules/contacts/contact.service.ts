@@ -1,5 +1,5 @@
 import { db } from "../../prisma/db.js";
-import type { CreateContactInput } from "./contact.schema.js";
+import type { CreateContactInput, UpdateContactInput } from "./contact.schema.js";
 
 class ContactService {
   async list(userId: number) {
@@ -20,8 +20,33 @@ class ContactService {
     userId,
   });
 }
-}
 
+ async update(id: number, data: UpdateContactInput, userId: number) {
+    // Remove undefined fields
+    const updateData = Object.fromEntries(
+      Object.entries({
+        FirstName: data.firstName,
+        LastName: data.lastName,
+        Email: data.email,
+        phone: data.phone,
+        adrees: data.adrees,
+      }).filter(([, value]) => value !== undefined),
+    );
+
+    const existingContact = await this.get(id, userId);
+
+    if (!existingContact) {
+      return null;
+    }
+
+  return db.orm.public.Contact
+  .where({ id, userId })
+  .updateFirst(updateData);
+   
+  }
+
+
+}
 
 
 

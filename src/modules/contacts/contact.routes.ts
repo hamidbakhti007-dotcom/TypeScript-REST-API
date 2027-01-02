@@ -15,6 +15,9 @@ router.get('/:id',(req:Request,res:Response)=>{
 router.post('/',(req:Request,res:Response)=>{
   return contactController.create(req,res);
 });
+router.patch('/:id',(req:Request,res:Response)=>{
+  return contactController.update(req,res);
+});
 
  
 

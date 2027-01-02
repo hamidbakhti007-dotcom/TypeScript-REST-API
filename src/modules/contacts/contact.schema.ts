@@ -7,8 +7,8 @@ import * as z from 'zod' ;
   phone: z.string().optional(),
   adrees: z.string().optional(),
 });
-
+ 
 export const updateContactSchema = createContactSchema.partial();
 
 export type CreateContactInput = z.infer<typeof createContactSchema>;
-export type updateContactInput = z.infer<typeof updateContactSchema>;
+export type UpdateContactInput = z.infer<typeof updateContactSchema>;
