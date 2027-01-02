@@ -45,7 +45,17 @@ class ContactService {
    
   }
 
+ // delete method //
+  async delete(id:number, userId:number){
+    // Exist validation //
+     const existingContact = await this.get(id, userId);
 
+    if (!existingContact) {
+      return null;
+    }
+    // // //
+     return db.orm.public.Contact.where({ id, userId }).deleteFirst();
+  }
 }
 
 
